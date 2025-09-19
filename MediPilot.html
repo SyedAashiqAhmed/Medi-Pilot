@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #2c3e50;
+      background: linear-gradient(135deg, #e3f2fd, #f5f7f9);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background:#2c3e50; 
+      color:white; 
+      padding:15px 20px; 
+      text-align:center;
+    }
+    header span:first-child {
+      font-size:26px; 
+      font-weight:bold; 
+      color:#ffffff;
+    }
+    header span:last-child {
+      font-size:14px; 
+      color:#bdc3c7; 
+      margin-left:10px;
+    }
+    .content {
+      flex: 1;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+    }
+    @media (max-width: 768px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+    .search-panel {
+      background: #f8fbff;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e1ecf4;
+    }
+    .results-panel {
+      padding: 20px;
+    }
+    .form-group { margin-bottom: 18px; }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #34495e;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dce3ea;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      background: linear-gradient(90deg, #3498db, #2980b9);
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #2980b9, #1f618d);
+    }
+    .patient-list, .patient-details, .chat-container {
+      margin-top: 20px;
+    }
+    .chat-container {
+      border-top: 1px solid #ddd;
+      padding-top: 20px;
+    }
+    .chat-header {
+      background: linear-gradient(90deg, #2980b9, #3498db);
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .chat-messages {
+      height: 300px;
+      overflow-y: auto;
+      padding: 15px;
+      background: #f9fbfd;
+      margin-bottom: 10px;
+    }
+    .message {
+      margin-bottom: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+    .message.user { background: #d6ecff; margin-left: auto; }
+    .message.ai { background: #eef2f7; }
+    .chat-input {
+      display: flex;
+      gap: 10px;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span>MediPilot</span>
+    <span>Doctor Portal · Patient Data & AI Assistant</span>
+  </header>
+
+  <div class="content">
+    <div class="search-panel">
+      <h2>Patient Lookup</h2>
+      <div class="form-group">
+        <label for="patientId">Patient ID</label>
+        <input type="text" id="patientId" placeholder="Enter Patient ID">
+      </div>
+      <button>Get Patient Data</button>
+      <button>Compare with History</button>
+      <button>Show All Patients</button>
+      <button style="background: #27ae60;">AI Consultation</button>
+      <button style="background: #9b59b6;">Clinical Insights</button>
+      
+      <div class="patient-list">
+        <h3>All Patients</h3>
+    
+      </div>
+    </div>
+
+    <div class="results-panel">
+      <h2>Patient Details</h2>
+      <p>(Details will appear here in real app)</p>
+
+      <!-- Chat Interface -->
+      <div class="chat-container">
+        <div class="chat-header">AI Medical Assistant</div>
+        <div class="chat-messages">
+          
+        </div>
+        <div class="chat-input">
+          <input type="text" placeholder="Type your message...">
+          <button>Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
